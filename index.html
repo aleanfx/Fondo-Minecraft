@@ -1,0 +1,359 @@
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fondo de Inversion</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="shop.css">
+    <link rel="stylesheet" href="inventory.css">
+    <link rel="stylesheet" href="armor.css">
+    <link rel="stylesheet" href="animations.css">
+    <link rel="stylesheet" href="withdrawal.css">
+    <link rel="stylesheet" href="affiliate.css">
+    <link rel="stylesheet" href="startup.css">
+    <link rel="stylesheet" href="game-interactions.css">
+    <link rel="stylesheet" href="vertical-scroll.css">
+    <link rel="stylesheet" href="item-preview-modal.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="manifest" href="/manifest.json">
+    <script>
+        // Early service worker registration
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/background-worker.js')
+                    .catch((error) => {
+                        console.error('Service Worker registration failed:', error);
+                    });
+            });
+        }
+    </script>
+</head>
+<body>
+    <div id="startup-screen" class="startup-screen">
+        <div class="startup-logo-container">
+            <div class="startup-logo">
+                <img src="Logo.jpg" alt="Cyber Forex Logo" class="logo-image-new">
+                <img src="IMG_3846.png" alt="Cyber Forex Logo" class="logo-image">
+            </div>
+            <div class="startup-logo-text">
+                Forex Eternal
+            </div>
+            <div class="startup-logo-subtitle">
+                presenta...
+            </div>
+        </div>
+        <div class="startup-content">
+            <h1>Fondo de Inversion</h1>
+            <div class="startup-description">
+                <p>📌 Bienvenido a tu aventura de minería digital e inversión estratégica. Transforma cada clic en ganancias reales, convirtiendo tu pasión en USDT.</p>
+            </div>
+            <div class="startup-features">
+                <div class="feature">
+                    <span class="feature-icon">⛏️</span>
+                    <span class="feature-text">Mina USDT con cada acción</span>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">🛡️</span>
+                    <span>Desbloquea mejoras y aumenta tus ingresos</span>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">💰</span>
+                    <span>Retira tus ganancias en cualquier momento</span>
+                </div>
+            </div>
+            <button id="start-game-btn" class="start-game-btn">Jugar</button>
+        </div>
+    </div>
+
+    <div id="main-game-container" class="container hidden">
+        <div class="container">
+            <div class="page-title">
+                <h1>Fondo de Inversion</h1>
+            </div>
+            <header>
+                <div class="balance">
+                    <span class="balance-label">Saldo Total</span>
+                    <span class="balance-amount" id="balance">0.00</span><span class="balance-currency">USDT</span>
+                </div>
+                <!-- Deposit button placed under balance -->
+                <div class="deposit-section">
+                    <button id="toggleDeposit" class="deposit-btn">RECARGAR USDT</button>
+                </div>
+            </header>
+
+            <div class="mining-area">
+                <div class="pickaxe-container">
+                    <div class="pickaxe" id="pickaxe">
+                        <img src="IMG_3614.gif" alt="Mining Character" style="width: 128px; height: 128px; image-rendering: pixelated;">
+                    </div>
+                    
+                    <div class="daily-reward-chest-container">
+                        <div class="daily-reward-chest" id="dailyRewardChest">
+                            <img src="IMG_3600.png" alt="Daily Reward Chest" class="chest-image">
+                            <div class="daily-reward-label">Cofre Diario</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mining-content">
+                        <div class="inventory-sections">
+                            <div class="weapon-inventory">
+                                <div class="inventory-section-title">Armas</div>
+                                <div class="minecraft-inventory weapon-slots">
+                                    <div class="inventory-slot weapon-slot"></div>
+                                </div>
+                            </div>
+                            <div class="armor-inventory">
+                                <div class="inventory-section-title">Armaduras</div>
+                                <div class="minecraft-inventory armor-slots">
+                                    <div class="inventory-slot armor-slot"></div>
+                                    <div class="inventory-slot armor-slot"></div>
+                                    <div class="inventory-slot armor-slot"></div>
+                                    <div class="inventory-slot armor-slot"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mining-info">
+                            <span class="level-text">Tasa de Minería <span id="rate">0.001</span> USDT/s</span>
+                            <button id="startMining" class="start-mining-btn">Comenzar Mineria</button>
+                        </div>
+                        
+                        <div class="mining-timer" id="miningTimer">
+                            Minería detenida
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="item-shop-toggle">
+                <button id="toggleItemShop" class="item-shop-toggle-btn">🗡️ Tienda de Armas</button>
+                <button id="toggleArmorShop" class="item-shop-toggle-btn">🛡️ Tienda de Armaduras</button>
+            </div>
+
+            <div class="item-shop-overlay hidden" id="itemShopOverlay">
+                <div class="item-shop-modal">
+                    <div class="item-shop-header">
+                        <h2>Tienda de Armas</h2>
+                        <button id="closeItemShop" class="close-item-shop-btn">✕</button>
+                    </div>
+                    <div class="item-shop-content" id="itemShopContent">
+                        <!-- Item shop will be dynamically populated -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="armor-shop-overlay hidden" id="armorShopOverlay">
+                <div class="item-shop-modal">
+                    <div class="item-shop-header">
+                        <h2>Tienda de Armaduras</h2>
+                        <button id="closeArmorShop" class="close-item-shop-btn">✕</button>
+                    </div>
+                    <div class="item-shop-content" id="armorShopContent">
+                        <!-- Armor shop will be dynamically populated -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="daily-reward-overlay hidden" id="dailyRewardOverlay">
+                <div class="daily-reward-modal">
+                    <div class="daily-reward-header">
+                        <h2>Recompensa Diaria</h2>
+                        <button id="closeDailyReward" class="close-daily-reward-btn">✕</button>
+                    </div>
+                    <div class="daily-reward-content">
+                        <div class="reward-amount" id="dailyRewardAmount">0.00 USDT</div>
+                        <button id="claimDailyReward" class="claim-reward-btn">Reclamar Recompensa</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">Total Minado</span>
+                    <span class="stat-value" id="totalMined">0.00 USDT</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Tiempo Activo</span>
+                    <span class="stat-value" id="activeTime">00:00:00</span>
+                </div>
+            </div>
+            
+            <div class="inventory-overlay hidden" id="inventoryOverlay">
+                <div class="minecraft-inventory-modal">
+                    <div class="minecraft-inventory-header">
+                        <h2>Inventory</h2>
+                        <button id="closeInventory" class="minecraft-inventory-close">✕</button>
+                    </div>
+                    
+                    <div class="minecraft-inventory-content" id="inventoryContent">
+                        <!-- Dynamically populated inventory slots -->
+                    </div>
+                    
+                    <div class="minecraft-player-info">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="withdrawal-section">
+                <button id="toggleWithdrawal" class="withdraw-btn">Retirar USDT</button>
+            </div>
+
+            <div class="affiliate-section">
+                <div class="affiliate-container">
+                    <div class="affiliate-header">
+                        <h3>🔗 Programa de Referidos</h3>
+                    </div>
+                    <div class="affiliate-content">
+                        <div class="affiliate-stats-preview">
+                            <div class="stat-box">
+                                <span class="stat-icon">💰</span>
+                                <div class="stat-details">
+                                    <span class="stat-label">Ganancias</span>
+                                    <span class="stat-value" id="referralEarnings">0.00 USDT</span>
+                                </div>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-icon">👥</span>
+                                <div class="stat-details">
+                                    <span class="stat-label">Referidos</span>
+                                    <span class="stat-value" id="totalReferrals">0</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="affiliate-link-section">
+                            <p class="affiliate-description">
+                                Gana un 10% de las ganancias de cada referido
+                            </p>
+                            <div class="affiliate-link-container">
+                                <input 
+                                    type="text" 
+                                    id="affiliateLink" 
+                                    class="affiliate-link" 
+                                    readonly 
+                                    value="" 
+                                    placeholder="Tu enlace de afiliado"
+                                >
+                                <button id="copyAffiliateLink" class="copy-affiliate-link">Copiar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="withdrawal-overlay hidden" id="withdrawalOverlay">
+                <div class="withdrawal-modal">
+                    <div class="withdrawal-header">
+                        <h2>Retirar USDT</h2>
+                        <button id="closeWithdrawal" class="close-withdrawal-btn">✕</button>
+                    </div>
+                    <div class="withdrawal-content">
+                        <form class="withdrawal-form">
+                            <input 
+                                type="number" 
+                                id="withdrawalAmount" 
+                                class="withdrawal-input" 
+                                placeholder="Monto a retirar" 
+                                step="0.000001" 
+                                min="0"
+                            >
+                            <input 
+                                type="text" 
+                                id="withdrawalAddress" 
+                                class="withdrawal-input" 
+                                placeholder="Dirección de USDT (trc20)"
+                            >
+                            <button type="submit" id="confirmWithdrawal" class="withdraw-btn">
+                                Retirar
+                            </button>
+                        </form>
+                        <div class="withdrawal-warning">
+                            Nota: Los retiros mínimos son de 5 USDT
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New deposit overlay (mirrors withdrawal modal) -->
+            <div class="withdrawal-overlay hidden" id="depositOverlay">
+                <div class="withdrawal-modal">
+                    <div class="withdrawal-header">
+                        <h2>RECARGAR USDT</h2>
+                        <button id="closeDeposit" class="close-withdrawal-btn">✕</button>
+                    </div>
+                    <div class="withdrawal-content">
+                        <form class="deposit-form">
+                            <label style="display:block; margin-bottom:8px; font-size:0.8em; color:var(--text-color); text-transform:uppercase;">Selecciona red</label>
+                            <div style="display:flex; gap:8px; justify-content:center; margin-bottom:12px;">
+                                <label style="background:rgba(255,255,255,0.06); padding:6px 8px; border-radius:6px; cursor:pointer; font-size:0.8em;">
+                                    <input type="radio" name="depositNetwork" value="trc20" id="networkTRC20" checked> TRC20
+                                </label>
+                                <label style="background:rgba(255,255,255,0.06); padding:6px 8px; border-radius:6px; cursor:pointer; font-size:0.8em;">
+                                    <input type="radio" name="depositNetwork" value="bep20" id="networkBEP20"> BEP20
+                                </label>
+                            </div>
+
+                            <input 
+                                type="number" 
+                                id="depositAmount" 
+                                class="withdrawal-input" 
+                                placeholder="Monto a depositar" 
+                                step="0.000001" 
+                                min="0"
+                            >
+
+                            <label for="depositAddress" style="display:block; margin-top:10px; font-size:0.75em; color:var(--text-color);">Enviar a:</label>
+                            <div class="deposit-address-container" style="display:flex; gap:8px; align-items:center; justify-content:center;">
+                                <input 
+                                    type="text" 
+                                    id="depositAddress" 
+                                    class="withdrawal-input" 
+                                    readonly
+                                    value="TKWZMiBcffRwPyyW94XygRNbGe2Ez1CjV1"
+                                    style="flex:1; text-align:center;"
+                                >
+                                <button type="button" id="copyDepositAddress" class="copy-deposit-btn" aria-label="Copiar dirección">Copiar</button>
+                            </div>
+
+                            <label for="depositReceipt" style="display:block; margin-top:10px; font-size:0.75em; color:var(--text-color);">Adjuntar comprobante</label>
+                            <input 
+                                type="file" 
+                                id="depositReceipt" 
+                                accept="image/*,application/pdf"
+                                required
+                                style="width:100%; padding:8px; background: rgba(255,255,255,0.06); border:1px solid rgba(46,204,113,0.1); color:white;"
+                            >
+
+                            <button type="submit" id="confirmDeposit" class="withdraw-btn">
+                                RECARGAR
+                            </button>
+                        </form>
+                        <div class="withdrawal-warning">
+                            Nota: Solo envía USDT a la red seleccionada (trc20 o bep20)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { MiningGame } from './js/core/mining-game.js';
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            window.miningGame = new MiningGame();
+        });
+    </script>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+    <script src="affiliate.js"></script>
+    <script src="startup.js"></script>
+    <script src="game-interactions.js"></script>
+    <script src="sound-manager.js"></script>
+    <script src="item-preview.js"></script>
+    <script src="shop-interactions.js"></script>
+    <script src="sound-interactions.js"></script>
+</body>
+</html>

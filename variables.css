@@ -1,0 +1,12 @@
+:root {
+    --primary-color: rgba(0,0,0,0.8);
+    --secondary-color: rgba(0,0,0,0.7);
+    --accent-color: #2ECC71;
+    --text-color: #ECF0F1;
+    --dark-bg: rgba(0,0,0,0.9);
+    --minecraft-border: 2px solid rgba(255,255,255,0.2);
+    --minecraft-button-border: 3px solid;
+    --minecraft-button-border-light: rgba(255,255,255,0.6);
+    --minecraft-button-border-dark: rgba(0,0,0,0.6);
+}
+

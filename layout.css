@@ -1,0 +1,22 @@
+.container {
+    width: 100%;
+    max-width: 375px;
+    background-color: var(--secondary-color);
+    border: var(--minecraft-border);
+    box-shadow: 0 10px 30px rgba(255,255,255,0.1);
+}
+
+.page-title {
+    background-color: var(--primary-color);
+    text-align: center;
+    padding: 10px;
+    border-bottom: var(--minecraft-border);
+}
+
+.page-title h1 {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 1.2em;
+    color: var(--text-color);
+    text-transform: uppercase;
+}
+

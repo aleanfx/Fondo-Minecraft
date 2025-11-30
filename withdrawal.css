@@ -1,0 +1,257 @@
+.withdrawal-section {
+    background-color: rgba(0,0,0,0.6);
+    padding: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    justify-content: center;
+}
+
+.withdrawal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    backdrop-filter: blur(5px);
+}
+
+.withdrawal-modal {
+    width: 90%;
+    max-width: 350px;
+    background-color: rgba(0,0,0,0.8);
+    border: 2px solid rgba(46, 204, 113, 0.5);
+    border-radius: 10px;
+    box-shadow: 
+        0 0 20px rgba(46, 204, 113, 0.3), 
+        0 0 40px rgba(46, 204, 113, 0.2);
+    position: relative;
+    animation: hologram-appear 0.5s ease-out;
+}
+
+.withdrawal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    background-color: rgba(0,0,0,0.9);
+    border-bottom: 1px solid rgba(46, 204, 113, 0.3);
+}
+
+.withdrawal-header h2 {
+    color: var(--accent-color);
+    font-family: 'Press Start 2P', cursive;
+    font-size: 1em;
+    margin: 0;
+}
+
+.close-withdrawal-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.close-withdrawal-btn:hover {
+    color: red;
+}
+
+.withdrawal-content {
+    padding: 20px;
+    text-align: center;
+}
+
+.withdrawal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+    width: 100%;
+}
+
+.withdrawal-input {
+    width: 100%;
+    padding: 8px; /* reduced padding for a more compact look */
+    background-color: rgba(255,255,255,0.08);
+    border: 1px solid rgba(46, 204, 113, 0.22);
+    color: white;
+    text-align: center;
+    border-radius: 6px; /* minimally rounded corners */
+    font-size: 0.9em; /* slightly smaller text to fit */
+    box-sizing: border-box;
+}
+
+.withdrawal-section .withdraw-btn {
+    background-color: transparent;
+    border: 2px solid var(--accent-color);
+    color: var(--accent-color);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    padding: 8px 12px;
+    text-transform: uppercase;
+    font-size: 0.8em;
+    cursor: pointer;
+    font-family: 'Press Start 2P', cursive;
+    align-self: center;
+}
+
+.withdrawal-section .withdraw-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background-color: var(--accent-color);
+    transition: all 0.3s ease;
+    z-index: -1;
+}
+
+.withdrawal-section .withdraw-btn:hover {
+    color: black;
+}
+
+.withdrawal-section .withdraw-btn:hover::before {
+    left: 0;
+}
+
+.withdrawal-section .withdraw-btn:active {
+    transform: scale(0.95);
+}
+
+.withdrawal-warning {
+    color: var(--accent-color);
+    font-size: 0.7em;
+    margin-top: 10px;
+}
+
+/* Deposit button styling reuses withdrawal styles but scoped */
+.deposit-section {
+    display: flex;
+    justify-content: center;
+    margin-top: 8px;
+}
+
+/* Make deposit button visually consistent with other primary action buttons (grey Minecraft style) */
+.deposit-btn {
+    background-color: #4C4C4C; /* same neutral grey as other buttons */
+    color: white;
+    border: var(--minecraft-button-border) var(--minecraft-button-border-light);
+    border-bottom-color: var(--minecraft-button-border-dark);
+    border-right-color: var(--minecraft-button-border-dark);
+    padding: 6px 10px;
+    text-transform: uppercase;
+    font-size: 0.8em;
+    cursor: pointer;
+    transition: all 0.1s;
+    font-family: 'Press Start 2P', cursive;
+    min-width: 120px;
+    align-self: center;
+}
+
+.deposit-btn:active {
+    border-top-color: var(--minecraft-button-border-dark);
+    border-left-color: var(--minecraft-button-border-dark);
+    border-bottom-color: var(--minecraft-button-border-light);
+    border-right-color: var(--minecraft-button-border-light);
+    background-color: #3C3C3C;
+}
+
+/* make file input in deposit modal visually consistent and compact */
+#depositReceipt {
+    padding: 6px;
+    font-size: 0.85em;
+    border-radius: 6px;
+    border: 1px solid rgba(46,204,113,0.12) !important;
+    background: rgba(255,255,255,0.04) !important;
+    color: white !important;
+    box-sizing: border-box;
+    height: auto;
+}
+
+/* Make deposit address + copy button compact and mobile friendly */
+.deposit-address-container {
+    width: 100%;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.copy-deposit-btn {
+    /* Match affiliate copy button styles for a consistent compact look */
+    background-color: #4C4C4C;
+    color: white;
+    border: var(--minecraft-button-border) var(--minecraft-button-border-light);
+    border-bottom-color: var(--minecraft-button-border-dark);
+    border-right-color: var(--minecraft-button-border-dark);
+    padding: 6px 6px; /* reduced horizontal padding for a slightly shorter button */
+    text-transform: uppercase;
+    font-size: 0.7em;  
+    cursor: pointer;
+    transition: all 0.1s;
+    font-family: 'Press Start 2P', cursive;
+    white-space: nowrap;
+    min-width: 80px; /* tightened minimum width so button is a bit shorter */
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis; /* ensure long labels don't overflow the shortened width */
+    text-indent: -3px; /* slight left shift for visual alignment (kept small to avoid clipping) */
+    padding-left: 8px; /* slight padding-left retained for visual balance */
+    border-radius: 6px;
+}
+
+.copy-deposit-btn:active {
+    border-top-color: var(--minecraft-button-border-dark);
+    border-left-color: var(--minecraft-button-border-dark);
+    border-bottom-color: var(--minecraft-button-border-light);
+    border-right-color: var(--minecraft-button-border-light);
+    background-color: #3C3C3C;
+}
+
+/* NEW: add a little extra spacing specifically inside the deposit modal:
+   - separate the "Enviar a:" label and address field
+   - push the receipt input and deposit button slightly lower for clearer grouping
+*/
+#depositOverlay .withdrawal-content .deposit-form label[for="depositAddress"] {
+    display:block;
+    margin-top:12px; /* ensure there's some space above the "Enviar a:" label */
+    margin-bottom:6px;
+    font-size:0.75em;
+}
+
+#depositOverlay .deposit-address-container {
+    margin-top:6px; /* small gap between label and address row */
+    margin-bottom:10px; /* extra breathing room below the address row */
+}
+
+#depositOverlay #depositReceipt {
+    margin-top:10px; /* separate file input from preceding label */
+    margin-bottom:12px; /* leave space before the confirm button */
+}
+
+#depositOverlay #confirmDeposit {
+    margin-top:6px; /* nudge the deposit button down a bit */
+    padding: 8px 12px;
+}
+
+/* Ensure these rules don't affect the withdrawal modal (scoped to depositOverlay) */
+/* ... existing code ... */
+
+/* Restore rounded corners for deposit modal inputs (amount, address, receipt)
+   We use higher specificity and !important to override earlier global "no rounded corners" rules. */
+#depositOverlay .withdrawal-input,
+#depositOverlay #depositAddress,
+#depositOverlay #depositReceipt,
+#depositOverlay .deposit-address-container input {
+    border-radius: 6px !important;
+}
